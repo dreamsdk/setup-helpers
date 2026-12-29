@@ -49,6 +49,7 @@ var
   PostInstallGetProgressTextW: TPostInstallGetTextW;
   PostInstallGetNewLinesW: TPostInstallGetTextW;
   PostInstallGetResultOutputW: TPostInstallGetTextW;
+  PostInstallGetFailedStepW: TPostInstallGetTextW;
   PostInstallAbort: TPostInstallProcedure;
   PostInstallFinalize: TPostInstallProcedure;
 
@@ -99,6 +100,7 @@ begin
   Pointer(PostInstallGetProgressTextW) := Bind('PostInstallGetProgressTextW');
   Pointer(PostInstallGetNewLinesW) := Bind('PostInstallGetNewLinesW');
   Pointer(PostInstallGetResultOutputW) := Bind('PostInstallGetResultOutputW');
+  Pointer(PostInstallGetFailedStepW) := Bind('PostInstallGetFailedStepW');
   Pointer(PostInstallAbort) := Bind('PostInstallAbort');
   Pointer(PostInstallFinalize) := Bind('PostInstallFinalize');
   Pointer(PostInstallStartSelfTest) := GetProcAddress(LibraryHandle,
@@ -163,6 +165,7 @@ begin
 
   WriteLn('[TEST] Final status: ', StatusToString(Status), ' after ',
     (GetTickCount64 - StartTime) div 1000, 's');
+  WriteLn('[TEST] Failed step: "', GetText(PostInstallGetFailedStepW), '"');
 end;
 
 var

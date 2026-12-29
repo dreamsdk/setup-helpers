@@ -57,6 +57,7 @@ type
     fProgressLineParser: TProgressLineParser;
     fPendingLines: TStringList;
     fResultOutput: string;
+    fFailedStep: string;
 {$IFDEF DEBUG}
     fSelfTest: Boolean;
 {$ENDIF}
@@ -96,6 +97,9 @@ type
     function GetProgressPosition: Integer;
 
     function GetResultOutput: string;
+
+    (* First step that failed, empty if none. *)
+    function GetFailedStep: string;
 
     property Status: TPostInstallStatus read GetStatus;
 {$IFDEF DEBUG}
@@ -281,6 +285,13 @@ begin
     end;
 
     LogMessage(LogContext, Format('FinalStatus: %d', [Ord(FinalStatus)]));
+    fLock.Acquire;
+    try
+      fFailedStep := fInstaller.FailedStep;
+    finally
+      fLock.Release;
+    end;
+
     SetStatus(FinalStatus);
   finally
     LogMessageExit(LogContext);
@@ -364,6 +375,16 @@ begin
   fLock.Acquire;
   try
     Result := fProgressPosition;
+  finally
+    fLock.Release;
+  end;
+end;
+
+function TPostInstallSession.GetFailedStep: string;
+begin
+  fLock.Acquire;
+  try
+    Result := fFailedStep;
   finally
     fLock.Release;
   end;

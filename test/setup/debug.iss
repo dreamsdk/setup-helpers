@@ -37,6 +37,8 @@ PostInstallAbortConfirmation=Do you really want to abort?%nKallistiOS, KallistiO
 PostInstallCloseButton=&Close
 PostInstallFailedStatus=Operation terminated with errors.
 PostInstallAbortedStatus=Operation aborted.
+PostInstallUnknownStep=unknown
+PostInstallFailureDetails=Failed step: %1%nLog file: %2%nPlease send this log file if you ask for help.
 
 [Code]
 
@@ -50,6 +52,7 @@ PostInstallAbortedStatus=Operation aborted.
 #define InstallerMode DEBUG
 #include "../../../setup-generator/src/inc/utils/utils.iss"
 #include "../../../setup-generator/src/inc/utils/winver.iss"
+#include "../../../setup-generator/src/inc/utils/ui.iss"
 #include "../../../setup-generator/src/inc/utils/registry.iss"
 #include "../../../setup-generator/src/inc/global.iss"
 #include "../../../setup-generator/src/inc/paths/targets.iss"

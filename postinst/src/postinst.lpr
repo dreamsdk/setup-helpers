@@ -14,7 +14,11 @@
       PostInstallGetProgressTextW / PostInstallGetProgressPosition
       PostInstallGetNewLinesW
     until Status <> PostInstallStatusRunning;
+    PostInstallGetFailedStepW;
     PostInstallFinalize;
+
+  The full log is written by this library in "support\postinst.log", in the
+  DreamSDK installation directory (see InstLog).
 *)
 library PostInst;
 
@@ -188,6 +192,22 @@ begin
   end;
 end;
 
+(* Retrieve the first step that failed, once the process is finished; empty if
+   there was no failure. *)
+function PostInstallGetFailedStepW(lpFailedStep: PWideChar;
+  const uBufferMaxSize: UInt32): UInt32; stdcall;
+begin
+  Result := 0;
+  try
+    if Assigned(Session) then
+      Result := WriteSharedWideString(Session.GetFailedStep, lpFailedStep,
+        uBufferMaxSize);
+  except
+    on E: Exception do
+      LogException({$I %CURRENTROUTINE%}, E);
+  end;
+end;
+
 (* Request to abort the running process; continue to poll until the status
    is not Running anymore. *)
 procedure PostInstallAbort; stdcall;
@@ -245,6 +265,7 @@ exports
   PostInstallGetProgressPosition,
   PostInstallGetNewLinesW,
   PostInstallGetResultOutputW,
+  PostInstallGetFailedStepW,
   PostInstallAbort,
   PostInstallFinalize,
   PostInstallGetLastErrorW;
